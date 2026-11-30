@@ -1,0 +1,36 @@
+sequenceDiagram
+    autonumber
+    participant PB as PocketBase (SQLite)
+    participant EB as event-bridge
+    participant NATS as NATS JetStream (EVENTS)
+    participant NS as notify-svc (notify.db)
+    participant SUB as Receptor Suscriptor
+
+    PB->>EB: Webhook POST (contactos.updated)
+    EB->>NATS: Publica sobre JSON (event_id, type, payload)
+    NATS-->>NS: Consume evento durable (events.contactos.updated)
+    NS->>NS: Persiste entrega en SQLite (status: pending, attempts: 0)
+    NS-->>NATS: ACK en broker
+
+    rect rgb(45, 25, 25)
+        Note over NS,SUB: Intento 1 - Falla transitoria (HTTP 500)
+        NS->>NS: Firma X-Signature = sha256=HMAC(secret, ts + "." + body)
+        NS->>SUB: POST /webhook (X-Event-Id, X-Timestamp, X-Signature)
+        SUB-->>NS: 500 Internal Server Error
+        NS->>NS: Actualiza attempts=1, last_status_code=500, next_retry=+1s
+    end
+
+    rect rgb(45, 25, 25)
+        Note over NS,SUB: Intento 2 tras backoff 1s - Falla transitoria (HTTP 500)
+        NS->>SUB: POST /webhook (mismo X-Event-Id, nuevo X-Timestamp/X-Signature)
+        SUB-->>NS: 500 Internal Server Error
+        NS->>NS: Actualiza attempts=2, last_status_code=500, next_retry=+2s
+    end
+
+    rect rgb(20, 45, 30)
+        Note over NS,SUB: Intento 3 tras backoff 2s - Entrega exitosa (HTTP 200)
+        NS->>SUB: POST /webhook (X-Event-Id, X-Timestamp, X-Signature)
+        SUB->>SUB: Verifica HMAC-SHA256 y deduplica por X-Event-Id
+        SUB-->>NS: 200 OK
+        NS->>NS: Marca status=delivered, attempts=3, last_status_code=200
+    end

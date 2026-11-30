@@ -1,0 +1,258 @@
+openapi: 3.1.0
+info:
+  title: Notify Service API - Webhooks Salientes Firmados
+  version: 1.0.0
+  description: >
+    API REST para gestión de suscripciones de webhooks salientes firmados con HMAC-SHA256
+    y consulta de historial de entregas. Expuesta a través del API Gateway bajo /v2/.
+servers:
+  - url: https://api.proyecto-web.local/v2
+    description: API Gateway en VM-1
+  - url: http://localhost:8085/v2
+    description: Entorno de pruebas local / CI
+
+paths:
+  /subscriptions:
+    post:
+      summary: Crear una nueva suscripción de webhook
+      operationId: createSubscription
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/CreateSubscriptionRequest'
+            examples:
+              contactos:
+                value:
+                  target_url: "http://webhook-receiver:9000/webhook"
+                  events: ["contactos.created", "contactos.updated"]
+      responses:
+        '201':
+          description: Suscripción creada. El secreto HMAC se muestra una única vez.
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/SubscriptionCreatedResponse'
+        '400':
+          description: Parámetros inválidos
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+    get:
+      summary: Listar suscripciones activas (sin exponer el secreto)
+      operationId: listSubscriptions
+      responses:
+        '200':
+          description: Lista de suscripciones registradas
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [items]
+                properties:
+                  items:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/SubscriptionSummary'
+
+  /subscriptions/{id}:
+    delete:
+      summary: Dar de baja (eliminar) una suscripción
+      operationId: deleteSubscription
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Suscripción eliminada
+          content:
+            application/json:
+              schema:
+                type: object
+                properties:
+                  deleted:
+                    type: boolean
+                  id:
+                    type: string
+        '404':
+          description: Suscripción no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+  /subscriptions/{id}/deliveries:
+    get:
+      summary: Listar entregas de una suscripción con estado, intentos y último código HTTP
+      operationId: listSubscriptionDeliveries
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+      responses:
+        '200':
+          description: Historial de entregas
+          content:
+            application/json:
+              schema:
+                type: object
+                required: [subscription_id, deliveries]
+                properties:
+                  subscription_id:
+                    type: string
+                  deliveries:
+                    type: array
+                    items:
+                      $ref: '#/components/schemas/DeliveryRecord'
+        '404':
+          description: Suscripción no encontrada
+          content:
+            application/json:
+              schema:
+                $ref: '#/components/schemas/ErrorResponse'
+
+webhooks:
+  outboundSignedEvent:
+    post:
+      summary: Petición HTTP POST saliente enviada al target_url del suscriptor
+      description: >
+        Formato obligatorio de la petición saliente:
+        - Cabecera X-Event-Id: UUID único del evento
+        - Cabecera X-Timestamp: Timestamp Unix en segundos (string)
+        - Cabecera X-Signature: sha256=<hex(HMAC-SHA256(secret, timestamp + "." + rawBody))>
+      parameters:
+        - name: X-Event-Id
+          in: header
+          required: true
+          schema:
+            type: string
+            format: uuid
+        - name: X-Timestamp
+          in: header
+          required: true
+          schema:
+            type: string
+        - name: X-Signature
+          in: header
+          required: true
+          schema:
+            type: string
+            pattern: '^sha256=[a-f0-9]{64}$'
+      requestBody:
+        required: true
+        content:
+          application/json:
+            schema:
+              $ref: '#/components/schemas/OutboundWebhookPayload'
+      responses:
+        '200':
+          description: Entrega confirmada por el suscriptor
+        '400':
+          description: Rechazo permanente del cliente (no se reintenta)
+        '500':
+          description: Falla transitoria del receptor (activa reintentos con backoff exponencial)
+
+components:
+  schemas:
+    CreateSubscriptionRequest:
+      type: object
+      required: [target_url, events]
+      properties:
+        target_url:
+          type: string
+          format: uri
+        events:
+          type: array
+          minItems: 1
+          items:
+            type: string
+    SubscriptionCreatedResponse:
+      type: object
+      required: [id, target_url, events, secret, created_at]
+      properties:
+        id:
+          type: string
+        target_url:
+          type: string
+        events:
+          type: array
+          items:
+            type: string
+        secret:
+          type: string
+          description: Secreto HMAC generado; solo se muestra en la creación.
+        created_at:
+          type: string
+          format: date-time
+    SubscriptionSummary:
+      type: object
+      required: [id, target_url, events, created_at]
+      properties:
+        id:
+          type: string
+        target_url:
+          type: string
+        events:
+          type: array
+          items:
+            type: string
+        created_at:
+          type: string
+          format: date-time
+    DeliveryRecord:
+      type: object
+      required: [id, event_id, event_type, status, attempts, last_status_code, updated_at]
+      properties:
+        id:
+          type: string
+        event_id:
+          type: string
+        event_type:
+          type: string
+        status:
+          type: string
+          enum: [pending, delivered, failed]
+        attempts:
+          type: integer
+          minimum: 0
+          maximum: 5
+        last_status_code:
+          type: integer
+          nullable: true
+        updated_at:
+          type: string
+          format: date-time
+    OutboundWebhookPayload:
+      type: object
+      required: [event_id, type, version, occurred_at, payload]
+      properties:
+        event_id:
+          type: string
+        type:
+          type: string
+        version:
+          type: string
+        occurred_at:
+          type: string
+          format: date-time
+        request_id:
+          type: string
+          nullable: true
+        payload:
+          type: object
+          additionalProperties: true
+    ErrorResponse:
+      type: object
+      required: [error]
+      properties:
+        error:
+          type: string
+        request_id:
+          type: string
