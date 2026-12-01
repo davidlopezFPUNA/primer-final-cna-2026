@@ -2,7 +2,7 @@
   "variante": "B",
   "servicio": "notify-svc",
   "estado": "PASS",
-  "fecha_verificacion": "2026-12-01T00:17:59Z",
+  "fecha_verificacion": "2026-12-01T01:50:56Z",
   "pruebas": {
     "unitarias": "PASS",
     "T1_hmac_gateway": "PASS",

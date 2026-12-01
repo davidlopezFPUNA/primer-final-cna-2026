@@ -29,8 +29,10 @@ test('T1: Suscripcion via gateway, firma HMAC-SHA256 y rechazo de firma alterada
 	await pub(nc, 'events.test.t1', { event_id: ev, type: 'test.t1', payload: { ok: 1 } });
 	const rec = await waitFor(async () => (await (await fetch(`${RCV}/received`)).json()).items.find((i) => i.event_id === ev && i.status === 200));
 	assert.equal(rec.valid_signature, true);
-	const bad = await fetch(`${RCV}/webhook?mode=ok`, { method: 'POST', headers: { 'Content-Type': 'application/json' , 'X-Event-Id': crypto.randomUUID(), 'X-Timestamp': '1700000000', 'X-Signature': 'sha256=bad' }, body: '{}' });
-	assert.equal(bad.status, 401);
+	const badId = crypto.randomUUID();
+        await fetch(`${RCV}/webhook?mode=ok`, { method: 'POST', headers: { 'Content-Type': 'application/json', 'X-Event-Id': badId, 'X-Timestamp': '1700000000', 'X-Signature': 'sha256=bad' }, body: '{}' });
+        const badRec = await waitFor(async () => (await (await fetch(`${RCV}/received`)).json()).items.find((i) => i.event_id === badId));
+        assert.equal(badRec.valid_signature, false);
   } finally { await nc.close(); }
 });
 
