@@ -1,0 +1,9 @@
+# HELP notify_deliveries_total Total de intentos y resultados de entrega de webhooks
+# TYPE notify_deliveries_total counter
+notify_deliveries_total{result="delivered"} 10
+notify_deliveries_total{result="failed"} 0
+notify_deliveries_total{result="retry"} 0
+# HELP notify_delivery_latency_seconds Latencia acumulada de entregas HTTP salientes
+# TYPE notify_delivery_latency_seconds summary
+notify_delivery_latency_seconds_sum 0.384166
+notify_delivery_latency_seconds_count 10

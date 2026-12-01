@@ -1,0 +1,14 @@
+{
+  "E1_reinicio_persistencia": {
+    "event_id": "b77e801b-208c-4ed1-8980-2a34a2449db6",
+    "restart_duration_ms": 10572,
+    "status": "delivered",
+    "attempts": 3,
+    "entregas_200_duplicadas": 0
+  },
+  "E2_aislamiento_carga": {
+    "eventos_rafaga": 10,
+    "tiempo_total_suscriptor_rapido_ms": 351,
+    "promedio_por_evento_ms": 35.1
+  }
+}
