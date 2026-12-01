@@ -23,7 +23,7 @@ async function waitFor(fn, ms = 15000) {
 test('T1: Suscripcion via gateway, firma HMAC-SHA256 y rechazo de firma alterada', async () => {
   const nc = await connect({ servers: NATS });
   try {
-	const sub = await postJson(`${GW}/v2/subscriptions`, - target_url: `${RCV_INT}/webhook?mode=ok`, events: ['test.t1'] });
+	const sub = await postJson(`${GW}/v2/subscriptions`, { target_url: `${RCV_INT}/webhook?mode=ok`, events: ['test.t1'] });
 	await postJson(`${RCV}/configure`, { secret: sub.secret, mode: 'ok', reset: true });
 	const ev = crypto.randomUUID();
 	await pub(nc, 'events.test.t1', { event_id: ev, type: 'test.t1', payload: { ok: 1 } });
@@ -65,7 +65,7 @@ test('T3: Error 400 hace 1 intento (failed) y suscriptor 10s no retrasa >1s al r
 test('T4: Reiniciar notify-svc con entrega pendiente completa sin duplicar', async () => {
   const nc = await connect({ servers: NATS });
   try {
-	const sub = await postJson(`${GW}/v2/subscriptions`, - target_url: `${RCV_INT}/webhook?mode=fail_twice_then_ok`, events: ['test.t4'] });
+	const sub = await postJson(`${GW}/v2/subscriptions`, { target_url: `${RCV_INT}/webhook?mode=fail_twice_then_ok`, events: ['test.t4'] });
 	await postJson(`${RCV}/configure`, - { secret: sub.secret, mode: 'fail_twice_then_ok', reset: true });
 	const ev4 = crypto.randomUUID();
 	await pub(nc, 'events.test.t4', { event_id: ev4, type: 'test.t4', payload: {} });

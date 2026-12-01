@@ -1,8 +1,8 @@
 <?xml version="1.0" encoding="utf-8"?>
 <testsuites>
-	<testcase name="HMAC-SHA256 firma y verifica correctamente el payload" time="0.003537" classname="test"/>
-	<testcase name="HMAC-SHA256 detecta firma o cuerpo alterado" time="0.000484" classname="test"/>
-	<testcase name="Politica de reintentos y backoff exponencial 1, 2, 4, 8, 16s" time="0.001766" classname="test"/>
+	<testcase name="HMAC-SHA256 firma y verifica correctamente el payload" time="0.003754" classname="test"/>
+	<testcase name="HMAC-SHA256 detecta firma o cuerpo alterado" time="0.000516" classname="test"/>
+	<testcase name="Politica de reintentos y backoff exponencial 1, 2, 4, 8, 16s" time="0.002182" classname="test"/>
 	<!-- tests 3 -->
 	<!-- suites 0 -->
 	<!-- pass 3 -->
@@ -10,5 +10,5 @@
 	<!-- cancelled 0 -->
 	<!-- skipped 0 -->
 	<!-- todo 0 -->
-	<!-- duration_ms 295.441996 -->
+	<!-- duration_ms 277.462961 -->
 </testsuites>
