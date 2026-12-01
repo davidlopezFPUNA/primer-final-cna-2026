@@ -1,0 +1,135 @@
+{
+  "evidencia": "EX-B-E1",
+  "subscription_id": "sub_e9d205d68466",
+  "evento_suscrito": "pocketbase.contact.updated",
+  "fase1_10_ediciones": {
+    "total": 10,
+    "firmas_validas": true,
+    "latencia_promedio_ms": 149,
+    "latencia_max_ms": 228,
+    "detalles": [
+      {
+        "index": 1,
+        "record_id": "pb_contact_001",
+        "event_id": "f9079216-0e1d-4d66-ac57-380322e81660",
+        "valid_signature": true,
+        "latency_ms": 228,
+        "origen": "monolito-pocketbase-simulado"
+      },
+      {
+        "index": 2,
+        "record_id": "pb_contact_002",
+        "event_id": "17dbca13-991b-440d-834f-3cc488bacccd",
+        "valid_signature": true,
+        "latency_ms": 106,
+        "origen": "monolito-pocketbase-simulado"
+      },
+      {
+        "index": 3,
+        "record_id": "pb_contact_003",
+        "event_id": "0ad9b037-e78c-4727-bf0b-2e166e4158d2",
+        "valid_signature": true,
+        "latency_ms": 106,
+        "origen": "monolito-pocketbase-simulado"
+      },
+      {
+        "index": 4,
+        "record_id": "pb_contact_004",
+        "event_id": "d891a9a6-3874-42ff-b3fc-543d5acb5bbf",
+        "valid_signature": true,
+        "latency_ms": 104,
+        "origen": "monolito-pocketbase-simulado"
+      },
+      {
+        "index": 5,
+        "record_id": "pb_contact_005",
+        "event_id": "ca04700c-dc2f-4587-a8dd-62f76abd287b",
+        "valid_signature": true,
+        "latency_ms": 212,
+        "origen": "monolito-pocketbase-simulado"
+      },
+      {
+        "index": 6,
+        "record_id": "pb_contact_006",
+        "event_id": "755229a1-cc1a-4477-b2a6-b6e36010ff22",
+        "valid_signature": true,
+        "latency_ms": 105,
+        "origen": "monolito-pocketbase-simulado"
+      },
+      {
+        "index": 7,
+        "record_id": "pb_contact_007",
+        "event_id": "b26801ae-6d27-4b8e-8437-d1a730e4fd70",
+        "valid_signature": true,
+        "latency_ms": 211,
+        "origen": "monolito-pocketbase-simulado"
+      },
+      {
+        "index": 8,
+        "record_id": "pb_contact_008",
+        "event_id": "ff219b02-53ae-43ef-8866-2c658ed499f5",
+        "valid_signature": true,
+        "latency_ms": 106,
+        "origen": "monolito-pocketbase-simulado"
+      },
+      {
+        "index": 9,
+        "record_id": "pb_contact_009",
+        "event_id": "bc834054-0f56-4746-9dcf-50212044222e",
+        "valid_signature": true,
+        "latency_ms": 105,
+        "origen": "monolito-pocketbase-simulado"
+      },
+      {
+        "index": 10,
+        "record_id": "pb_contact_010",
+        "event_id": "7c8a633e-c0e4-44ac-8dac-ef9486f54276",
+        "valid_signature": true,
+        "latency_ms": 207,
+        "origen": "monolito-pocketbase-simulado"
+      }
+    ]
+  },
+  "fase2_corte_60s": {
+    "downtime_ms": 60043,
+    "editadas_en_corte": 5,
+    "completadas_al_volver": 5,
+    "detalles": [
+      {
+        "record_id": "pb_contact_011",
+        "event_id": "eb867677-137d-4641-a9d4-5fece25cc44a",
+        "status": "delivered",
+        "attempts": 6,
+        "last_status_code": 200
+      },
+      {
+        "record_id": "pb_contact_012",
+        "event_id": "2f5700e3-e4b1-4ce5-bc4a-671c62475f66",
+        "status": "delivered",
+        "attempts": 6,
+        "last_status_code": 200
+      },
+      {
+        "record_id": "pb_contact_013",
+        "event_id": "d1eaf9ea-8505-4505-996b-f5dbe39fbbcd",
+        "status": "delivered",
+        "attempts": 6,
+        "last_status_code": 200
+      },
+      {
+        "record_id": "pb_contact_014",
+        "event_id": "1fb39272-be95-47b2-8a18-4addaec33565",
+        "status": "delivered",
+        "attempts": 6,
+        "last_status_code": 200
+      },
+      {
+        "record_id": "pb_contact_015",
+        "event_id": "70efaf57-4212-41d9-b6c6-0715a91888b7",
+        "status": "delivered",
+        "attempts": 6,
+        "last_status_code": 200
+      }
+    ]
+  }
+}

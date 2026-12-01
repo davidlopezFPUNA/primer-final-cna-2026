@@ -281,8 +281,9 @@ async function startNatsConsumer() {
       try {
         await jsm.streams.info('EVENTS');
       } catch {
-        await jsm.streams.add({ name: 'EVENTS', subjects: ['events.>'] });
+    await jsm.streams.add({ name: 'EVENTS', subjects: ['events.>', 'pocketbase.>'] });
       }
+  await jsm.streams.update('EVENTS', { subjects: ['events.>', 'pocketbase.>'] });
       try {
         await jsm.streams.info('DLQ_EVENTS');
       } catch {
@@ -295,8 +296,7 @@ async function startNatsConsumer() {
         await jsm.consumers.add('EVENTS', {
           durable_name: 'notify-svc-worker',
           ack_policy: AckPolicy.Explicit,
-          deliver_policy: DeliverPolicy.All,
-          filter_subject: 'events.>'
+          deliver_policy: DeliverPolicy.All
         });
       }
 

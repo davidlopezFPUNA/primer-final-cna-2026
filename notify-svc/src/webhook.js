@@ -1,7 +1,7 @@
 const crypto = require('node:crypto');
 
-const BACKOFF_SECONDS = [1, 2, 4, 8, 16];
-const MAX_ATTEMPTS = 5;
+const BACKOFF_SECONDS = (process.env.BACKOFF_SECONDS || '1,2,4,8,16').split(',').map(Number);
+const MAX_ATTEMPTS = Number(process.env.MAX_ATTEMPTS || 5);
 
 function signPayload(secret, timestamp, rawBody) {
   const hmac = crypto

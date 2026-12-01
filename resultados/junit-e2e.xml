@@ -1,15 +1,16 @@
 <?xml version="1.0" encoding="utf-8"?>
 <testsuites>
-	<testcase name="T1: Suscripcion via gateway, publicacion en NATS y validacion de firma HMAC-SHA256" time="0.581981" classname="test"/>
-	<testcase name="T2: Receptor 500 x2 y 200 al 3er intento con backoff exponencial" time="3.319317" classname="test"/>
-	<testcase name="T3: Error 400 permanente no reintenta y marca failed" time="0.230039" classname="test"/>
-	<testcase name="T4: Suscriptor lento (10s) no bloquea al suscriptor rapido (&lt;2s)" time="0.228132" classname="test"/>
-	<!-- tests 4 -->
+	<testcase name="/home/dlopez/arquitectura-web-2026/examen/e2e.test.js" time="0.230254" classname="test" failure="test failed">
+		<failure type="testCodeFailure" message="test failed">
+[Error: test failed] { failureType: 'testCodeFailure', cause: 'test failed', code: 'ERR_TEST_FAILURE', exitCode: 1, signal: null }
+		</failure>
+	</testcase>
+	<!-- tests 1 -->
 	<!-- suites 0 -->
-	<!-- pass 4 -->
-	<!-- fail 0 -->
+	<!-- pass 0 -->
+	<!-- fail 1 -->
 	<!-- cancelled 0 -->
 	<!-- skipped 0 -->
 	<!-- todo 0 -->
-	<!-- duration_ms 4730.119942 -->
+	<!-- duration_ms 254.968844 -->
 </testsuites>

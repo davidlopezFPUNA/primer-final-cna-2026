@@ -16,6 +16,8 @@ services:
     environment:
       PORT: "8085"
       NATS_URL: "nats://nats-broker:4222"
+      BACKOFF_SECONDS: ${BACKOFF_SECONDS:-1,2,4,8,16}
+      MAX_ATTEMPTS: ${MAX_ATTEMPTS:-5}
       DB_PATH: "/data/notify.db"
       REQUEST_TIMEOUT_MS: "3000"
       POLL_INTERVAL_MS: "150"
