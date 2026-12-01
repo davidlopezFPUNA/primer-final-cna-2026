@@ -32,3 +32,11 @@ Evidencias reales capturadas mediante `examen/run-experimentos.js` en `examen/ev
 1. **Desacoplamiento Event-Driven y Semántica *At-Least-Once*:** `notify-svc` actúa como consumidor durable sobre el *stream* `EVENTS` de NATS JetStream, confirmando (`ACK`) el mensaje en el broker solo tras persistir la entrega en `notify.db` (SQLite con modo WAL). Esto garantiza durabilidad ante caídas del proceso sin frenar al productor (`event-bridge` / PocketBase).
 2. **Idempotencia y Seguridad en el Receptor:** Dado que una entrega *at-least-once* puede reenviarse tras un timeout de red, cada solicitud incluye `X-Event-Id` (clave de deduplicación en el receptor), `X-Timestamp` (ventana anti-replay) y `X-Signature: sha256=<HMAC(secret, timestamp + "." + raw_body)>` verificada en tiempo constante (`crypto.timingSafeEqual`).
 3. **Aislamiento de Fallos (*Bulkhead* Lógico y *Timeouts*):** Cada suscriptor se despacha con su propio `AbortController` (`3000 ms`), evitando que un extremo lento agote los descriptores o bloquee el despacho de otros suscriptores activos.
+
+### Capturas de Evidencia en Ejecución
+
+![Verificación E2E T1-T4](examen/evidencias/evidencia-e2e-t1-t4.svg)
+
+![Experimentos E1 y E2](examen/evidencias/evidencia-experimentos-e1-e2.svg)
+
+![GitHub Actions CI](examen/evidencias/evidencia-github-actions.svg)

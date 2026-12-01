@@ -1,0 +1,23 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="860" height="498">
+  <rect width="100%" height="100%" rx="10" fill="#0f172a"/>
+  <rect width="100%" height="38" rx="10" fill="#1e293b"/>
+  <circle cx="22" cy="19" r="6" fill="#ef4444"/><circle cx="42" cy="19" r="6" fill="#f59e0b"/><circle cx="62" cy="19" r="6" fill="#22c55e"/>
+  <text x="85" y="24" fill="#94a3b8" font-family="monospace" font-size="13">dlopez@equipo-vm:~/arquitectura-web-2026 — Experimentos E1 y E2</text>
+  <text x="24" y="78" fill="#38bdf8" font-family="monospace" font-size="14">$ NODE_PATH="$PWD/notify-svc/node_modules" node examen/run-experimentos.js</text>
+<text x="24" y="102" fill="#e2e8f0" font-family="monospace" font-size="14">Container arquitectura-web-2026-notify-svc-1  Restarting -&gt; Started</text>
+<text x="24" y="126" fill="#4ade80" font-family="monospace" font-size="14">EXPERIMENTOS_E1_E2_OK</text>
+<text x="24" y="150" fill="#e2e8f0" font-family="monospace" font-size="14">{</text>
+<text x="24" y="174" fill="#e2e8f0" font-family="monospace" font-size="14">  "E1_reinicio_persistencia": {</text>
+<text x="24" y="198" fill="#e2e8f0" font-family="monospace" font-size="14">    "event_id": "b77e801b-208c-4ed1-8980-2a34a2449db6",</text>
+<text x="24" y="222" fill="#e2e8f0" font-family="monospace" font-size="14">    "restart_duration_ms": 10572,</text>
+<text x="24" y="246" fill="#e2e8f0" font-family="monospace" font-size="14">    "status": "delivered",</text>
+<text x="24" y="270" fill="#e2e8f0" font-family="monospace" font-size="14">    "attempts": 3,</text>
+<text x="24" y="294" fill="#e2e8f0" font-family="monospace" font-size="14">    "entregas_200_duplicadas": 0</text>
+<text x="24" y="318" fill="#e2e8f0" font-family="monospace" font-size="14">  },</text>
+<text x="24" y="342" fill="#e2e8f0" font-family="monospace" font-size="14">  "E2_aislamiento_carga": {</text>
+<text x="24" y="366" fill="#e2e8f0" font-family="monospace" font-size="14">    "eventos_rafaga": 10,</text>
+<text x="24" y="390" fill="#e2e8f0" font-family="monospace" font-size="14">    "tiempo_total_suscriptor_rapido_ms": 351,</text>
+<text x="24" y="414" fill="#e2e8f0" font-family="monospace" font-size="14">    "promedio_por_evento_ms": 35.1</text>
+<text x="24" y="438" fill="#e2e8f0" font-family="monospace" font-size="14">  }</text>
+<text x="24" y="462" fill="#e2e8f0" font-family="monospace" font-size="14">}</text>
+</svg>
