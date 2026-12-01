@@ -1,0 +1,13 @@
+{
+  "variante": "B",
+  "servicio": "notify-svc",
+  "estado": "PASS",
+  "fecha_verificacion": "2026-12-01T00:17:59Z",
+  "pruebas": {
+    "unitarias": "PASS",
+    "T1_hmac_gateway": "PASS",
+    "T2_backoff_reintentos": "PASS",
+    "T3_error_400_sin_reintento": "PASS",
+    "T4_aislamiento_suscriptor_lento": "PASS"
+  }
+}

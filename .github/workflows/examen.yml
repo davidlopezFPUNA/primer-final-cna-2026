@@ -1,0 +1,27 @@
+name: Verificacion Examen Final CNA
+on:
+  push:
+    branches: ["Primer-Final-CNA"]
+  pull_request:
+    branches: ["Primer-Final-CNA"]
+
+jobs:
+  verificacion-variante-b:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+      - name: Instalar dependencias de notify-svc
+        run: npm --prefix notify-svc install --omit=dev
+      - name: Pruebas unitarias (make examen-test)
+        run: make examen-test
+      - name: Pruebas E2E T1-T4 (make examen-e2e)
+        run: make examen-e2e
+      - name: Subir reportes JUnit y verificacion.json
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: resultados-examen-variante-b
+          path: resultados/

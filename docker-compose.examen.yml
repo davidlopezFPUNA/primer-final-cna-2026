@@ -1,0 +1,60 @@
+services:
+  nats-broker:
+    image: nats:2.10-alpine
+    command: ["-js", "-m", "8222"]
+    ports:
+      - "4222:4222"
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8222/healthz"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  notify-svc:
+    build:
+      context: ./notify-svc
+    environment:
+      PORT: "8085"
+      NATS_URL: "nats://nats-broker:4222"
+      DB_PATH: "/data/notify.db"
+      REQUEST_TIMEOUT_MS: "3000"
+      POLL_INTERVAL_MS: "150"
+    volumes:
+      - notify_examen_data:/data
+    depends_on:
+      nats-broker:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:8085/healthz"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+  api-gateway:
+    image: nginx:alpine
+    ports:
+      - "8080:8080"
+    volumes:
+      - ./examen/stubs/nginx-gateway.conf:/etc/nginx/conf.d/default.conf:ro
+    depends_on:
+      notify-svc:
+        condition: service_healthy
+
+  webhook-receiver:
+    image: node:22-alpine
+    working_dir: /app
+    command: ["node", "webhook-receiver.js"]
+    environment:
+      PORT: "9000"
+    ports:
+      - "9000:9000"
+    volumes:
+      - ./examen/stubs:/app:ro
+    healthcheck:
+      test: ["CMD", "wget", "-qO-", "http://127.0.0.1:9000/healthz"]
+      interval: 2s
+      timeout: 2s
+      retries: 15
+
+volumes:
+  notify_examen_data:

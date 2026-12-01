@@ -1,0 +1,14 @@
+<?xml version="1.0" encoding="utf-8"?>
+<testsuites>
+	<testcase name="HMAC-SHA256 firma y verifica correctamente el payload" time="0.004199" classname="test"/>
+	<testcase name="HMAC-SHA256 detecta firma o cuerpo alterado" time="0.000448" classname="test"/>
+	<testcase name="Politica de reintentos y backoff exponencial 1, 2, 4, 8, 16s" time="0.001907" classname="test"/>
+	<!-- tests 3 -->
+	<!-- suites 0 -->
+	<!-- pass 3 -->
+	<!-- fail 0 -->
+	<!-- cancelled 0 -->
+	<!-- skipped 0 -->
+	<!-- todo 0 -->
+	<!-- duration_ms 303.86875 -->
+</testsuites>
