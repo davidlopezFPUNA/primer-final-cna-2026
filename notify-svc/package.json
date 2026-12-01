@@ -1,0 +1,12 @@
+{
+  "name": "notify-svc",
+  "version": "1.0.0",
+  "description": "Servicio de webhooks salientes firmados con HMAC-SHA256, reintentos y persistencia SQLite",
+  "main": "src/index.js",
+  "scripts": {
+    "start": "node src/index.js"
+  },
+  "dependencies": {
+    "nats": "^2.28.2"
+  }
+}
