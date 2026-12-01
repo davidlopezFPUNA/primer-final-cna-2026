@@ -66,12 +66,12 @@ test('T4: Reiniciar notify-svc con entrega pendiente completa sin duplicar', asy
   const nc = await connect({ servers: NATS });
   try {
 	const sub = await postJson(`${GW}/v2/subscriptions`, { target_url: `${RCV_INT}/webhook?mode=fail_twice_then_ok`, events: ['test.t4'] });
-	await postJson(`${RCV}/configure`, - { secret: sub.secret, mode: 'fail_twice_then_ok', reset: true });
+	await postJson(`${RCV}/configure`, { secret: sub.secret, mode: 'fail_twice_then_ok', reset: true });
 	const ev4 = crypto.randomUUID();
 	await pub(nc, 'events.test.t4', { event_id: ev4, type: 'test.t4', payload: {} });
 	await waitFor(async () => ((await (await fetch(`${GW}/v2/subscriptions/${sub.id}/deliveries`)).json()).deliveries || []).find((x) => x.event_id === ev4 && x.attempts >= 1));
 	execSync('docker compose -f docker-compose.examen.yml restart notify-svc', { stdio: 'ignore' });
-	const done = await waitFor(async () => ((await (await fetch(`${GW}/v2/subscriptions/${sub.id}/deliveries`)).json()).deliveries || []).find((x) => x.event_id === ev4 && x.status === 'delivered'), 20000);
+	const done = await waitFor(async () => { try { return ((await (await fetch(`${GW}/v2/subscriptions/${sub.id}/deliveries`)).json()).deliveries || []).find((x) => x.event_id === ev4 && x.status === 'delivered'); } catch { return null; } }, 20000);
 	assert.equal(done.attempts, 3);
 	const hits = (await (await fetch(`${RCV}/received`)).json()).items.filter((i) => i.event_id === ev4 && i.status === 200);
 	assert.equal(hits.length, 1);
